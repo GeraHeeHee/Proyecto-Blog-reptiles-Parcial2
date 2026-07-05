@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeta Reptil - Detalle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand logo-custom" href="index.html">🦎 Planeta Reptil</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item letra-custom"><a class="nav-link" href="index.html">Inicio</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8" id="detalle-reptil">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-success" role="status"></div>
+                    <p class="mt-2">Cargando información del espécimen...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Planeta Reptil - Mi Blog Personal</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const API_URL = "http://127.0.0.1:8000/api";
+            
+            // 1. Extraer el parámetro 'reptil' de la URL de la barra de direcciones
+            const urlParams = new URLSearchParams(window.location.search);
+            const nombreReptil = urlParams.get('reptil');
+
+            if (!nombreReptil) {
+                document.getElementById("detalle-reptil").innerHTML = "<h3>Error: No se especificó ningún reptil.</h3>";
+                return;
+            }
+
+            try {
+                // 2. Consumo asíncrono usando fetch() enviando el QueryParam al Backend
+                const respuesta = await fetch(`${API_URL}/reptil?nombre=${encodeURIComponent(nombreReptil)}`);
+                
+                if (!respuesta.ok) throw new Error("Reptil no encontrado");
+                
+                const datos = await respuesta.json();
+
+                // 3. Inyección dinámica al DOM utilizando innerHTML con los datos del servidor
+                document.getElementById("detalle-reptil").innerHTML = `
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">${datos.nombre}</li>
+                        </ol>
+                    </nav>
+                    <h1 class="display-4 fw-bold text-dark mb-3">${datos.titulo}</h1>
+                    <div class="mb-4">
+                        <span class="badge ${datos.badge_class} fs-6">${datos.categoria}</span>
+                    </div>
+                    <img src="${datos.imagen_extra}" class="img-fluid rounded shadow-sm mb-4 w-100" style="max-height: 400px; object-fit: cover;" alt="${datos.nombre}">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <h3 class="h4 border-bottom pb-2 text-success">Ficha Informativa</h3>
+                        <p class="lead text-secondary mt-3">${datos.descripcion}</p>
+                        <p class="lead text-secondary mt-3">${datos.contenido_extra}</p>
+                        <h3 class="h4 border-bottom pb-2 text-success">Habitat</h3>
+                        <p class="lead text-secondary mt-3">${datos.habitat}</p>
+                        <h3 class="h4 border-bottom pb-2 text-success">Dieta</h3>
+                        <p class="lead text-secondary mt-3">${datos.dieta}</p>
+                    </div>
+                    <div class="mt-4">
+                        <a href="index.html" class="btn btn-outline-success">&larr; Volver al Inicio</a>
+                    </div>
+                `;
+
+            } catch (error) {
+                document.getElementById("detalle-reptil").innerHTML = `
+                    <div class="alert alert-danger text-center" role="alert">
+                        <h4>Error de Conexión</h4>
+                        <p>No pudimos encontrar o cargar la información de este reptil. Asegúrate de que el backend de Python esté encendido.</p>
+                        <a href="index.html" class="btn btn-danger mt-2">Volver al inicio</a>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

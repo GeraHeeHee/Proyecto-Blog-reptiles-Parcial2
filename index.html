@@ -1,0 +1,74 @@
+<!-- Gerardo Ramirez Martín del Campo
+     2403230423
+     06IDPRMA -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeta Reptil - Miniblog</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand logo-custom" href="#">🦎 Planeta Reptil</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item letra-custom"><a class="nav-link active" href="#">Inicio</a></li>
+                    <li class="nav-item letra-custom"><a class="nav-link" href="#articulos">Artículos</a></li>
+                    <li class="nav-item letra-custom"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-success text-white text-center py-5 hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Bienvenidos a Planeta Reptil</h1>
+            <p class="lead">Descubre los secretos de las serpientes, lagartos y tortugas más fascinantes del planeta.</p>
+        </div>
+    </header>
+
+    <main class="container my-5" id="articulos">
+        <h2 class="mb-4 text-center">Artículos Destacados</h2>
+        <div class="row g-4" id="contenedor-articulos">
+            </div>
+    </main>
+
+    <section class="bg-light py-5" id="contacto">
+        <div class="container" style="max-width: 600px;">
+            <h2 class="mb-4 text-center">Contáctanos</h2>
+            <form id="formulario-contacto" class="card p-4 shadow-sm">
+                <div class="mb-3">
+                    <label for="inputNombre" class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" id="inputNombre" required>
+                </div>
+                <div class="mb-3">
+                    <label for="inputEmail" class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" id="inputEmail" required>
+                </div>
+                <div class="mb-3">
+                    <label for="inputMensaje" class="form-label">Mensaje</label>
+                    <textarea class="form-control" id="inputMensaje" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Planeta Reptil - Mi Blog Personal</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

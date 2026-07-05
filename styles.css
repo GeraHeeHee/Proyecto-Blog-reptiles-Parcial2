@@ -1,0 +1,35 @@
+.logo-custom {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.letra-custom {
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+body { /* Corregido: Etiqueta directa en lugar de clase .body */
+    background-color: #f4f7f4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero-section {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1528156423016-f2f42d256845?w=1200');
+    background-size: cover;
+    background-position: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
